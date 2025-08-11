@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Explore Nepal - Himalayan Adventures</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+  
+  body, html {
+    margin: 0; 
+    padding: 0; 
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .main-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Background slides */
+  .bg-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center center;
+    opacity: 0;
+    animation: fadeAnimation 30s infinite;
+    z-index: 1;
+  }
+
+  /* Set each slide's background image */
+  .bg-slide:nth-child(1) {
+    background-image: url('https://images.unsplash.com/photo-1526397751294-331021109fbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+    animation-delay: 0s;
+  }
+  .bg-slide:nth-child(2) {
+    background-image: url('https://images.unsplash.com/photo-1582034986517-30d7ff0f205f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+    animation-delay: 6s;
+  }
+  .bg-slide:nth-child(3) {
+    background-image: url('https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+    animation-delay: 12s;
+  }
+  .bg-slide:nth-child(4) {
+    background-image: url('https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+    animation-delay: 18s;
+  }
+  .bg-slide:nth-child(5) {
+    background-image: url('https://images.unsplash.com/photo-1529310399831-ed472b81d589?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+    animation-delay: 24s;
+  }
+
+  /* Animation */
+  @keyframes fadeAnimation {
+    0%   { opacity: 0; transform: scale(1.1); }
+    5%   { opacity: 1; transform: scale(1); }
+    20%  { opacity: 1; transform: scale(1); }
+    25%  { opacity: 0; transform: scale(1.1); }
+    100% { opacity: 0; transform: scale(1.1); }
+  }
+  
+  /* Overlay */
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+    z-index: 2;
+  }
+  
+  /* Header */
+  header {
+    position: relative;
+    z-index: 3;
+    padding: 30px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  
+  .logo span {
+    color: #f39c12;
+  }
+  
+  nav ul {
+    display: flex;
+    list-style: none;
+  }
+  
+  nav ul li {
+    margin-left: 30px;
+  }
+  
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+  
+  nav ul li a:hover {
+    color: #f39c12;
+  }
+  
+  /* Hero Content */
+  .hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 3;
+    width: 80%;
+    max-width: 1200px;
+  }
+  
+  .hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  }
+  
+  .hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+  
+  .cta-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background: #f39c12;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s;
+    border: 2px solid #f39c12;
+  }
+  
+  .cta-button:hover {
+    background: transparent;
+    color: #f39c12;
+  }
+  
+  /* Scroller */
+  .scroll-down {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .scroll-down span {
+    margin-bottom: 10px;
+  }
+  
+  .scroll-down i {
+    animation: bounce 2s infinite;
+  }
+  
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-20px);}
+    60% {transform: translateY(-10px);}
+  }
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+  <section class="main-section">
+    <!-- Background Slides -->
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    
+    <!-- Overlay -->
+    <div class="overlay"></div>
+    
+    <!-- Header -->
+    <header>
+      <a href="#" class="logo">Explore<span>Nepal</span></a>
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Destinations</a></li>
+          <li><a href="#">Tours</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <h1>Discover the Himalayan Wonderland</h1>
+      <p>Experience the breathtaking beauty of Nepal - from the majestic peaks of the Himalayas to the rich cultural heritage of Kathmandu Valley. Your adventure of a lifetime starts here.</p>
+      <a href="#" class="cta-button">Explore Tours</a>
+    </div>
+    
+    <!-- Scroller -->
+    <a href="#next-section" class="scroll-down">
+      <span>Scroll Down</span>
+      <i class="fas fa-chevron-down"></i>
+    </a>
+  </section>
+  
+  <!-- Next Section (placeholder) -->
+  <section id="next-section" style="height: 100vh; background: #f5f5f5;"></section>
+</body>
+</html>
